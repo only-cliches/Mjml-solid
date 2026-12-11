@@ -7,7 +7,7 @@ import {
   MjmlText,
   render,
   renderToMjml,
-} from "../../dist/index.js";
+} from "mjml-solid";
 
 const email = (
   <Mjml>

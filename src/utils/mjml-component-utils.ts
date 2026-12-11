@@ -59,6 +59,27 @@ const numberToPixel = [
   "letter-spacing",
   "line-height",
   "icon-padding",
+  "inner-padding",
+  "inner-padding-top",
+  "inner-padding-right",
+  "inner-padding-bottom",
+  "inner-padding-left",
+  "inner-border-radius",
+  "icon-width",
+  "icon-height",
+  "icon-size",
+  "max-height",
+  "background-width",
+  "background-height",
+  "tb-border-radius",
+  "tb-width",
+  "ico-font-size",
+  "ico-padding",
+  "ico-padding-left",
+  "ico-padding-top",
+  "ico-padding-right",
+  "ico-padding-bottom",
+  "ico-line-height",
   "text-padding",
   "gutter",
   "gap",
@@ -73,7 +94,10 @@ function convertPropValueToMjml(
     return `${value}px`;
   }
   if (typeof value === "boolean" && booleanToString.includes(name)) {
-    return name;
+    return value ? name : undefined;
+  }
+  if (typeof value === "boolean" && name === "fluid-on-mobile") {
+    return String(value);
   }
   if (typeof value === "object" && value !== null) {
     return value;

@@ -6,11 +6,11 @@ export default defineConfig({
   build: {
     ssr: "src/index.ts",
     outDir: "dist",
-    emptyOutDir: false,
-    target: "node20",
+    target: "node22",
     rolldownOptions: {
       transform: { jsx: "preserve" },
       output: {
+        format: "es",
         preserveModules: true,
         preserveModulesRoot: "src",
         entryFileNames: "[name].js",

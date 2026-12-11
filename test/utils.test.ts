@@ -10,6 +10,12 @@ describe("utils", () => {
       expect(namedEntityToHexCode("&rambo;")).toBe("&rambo;");
     });
 
+    it("should not treat inherited object properties as entities", () => {
+      expect(namedEntityToHexCode("&toString; &__proto__;")).toBe(
+        "&toString; &__proto__;"
+      );
+    });
+
     it("should not replace entity in hex code", () => {
       expect(namedEntityToHexCode("&#38;")).toBe("&#38;");
     });

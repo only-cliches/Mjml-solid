@@ -87,6 +87,12 @@ describe("extensions", () => {
         '<mj-raw><img src="tracking-pixel" style="display: table;height: 1px!important;width: 1px!important;border: 0!important;margin: 0!important;padding: 0!important" width="1" height="1" /></mj-raw>'
       );
     });
+
+    it("escapes the src as an HTML attribute", async () => {
+      expect(
+        minifyHTML(await renderToMjml(<MjmlTrackingPixel src={'x" onerror="alert(1)&y'} />))
+      ).toContain('src="x&quot; onerror=&quot;alert(1)&amp;y"');
+    });
   });
 
   describe("html", () => {

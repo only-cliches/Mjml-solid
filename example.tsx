@@ -1,6 +1,6 @@
 import mjml2html from "mjml";
 import type { MJMLParseResults, MJMLParsingOptions } from "mjml-core";
-import { renderToMjml } from "./dist/index.js";
+import { renderToMjml } from "mjml-solid";
 import type { JSX } from "@solidjs/web";
 
 export const renderSolidEmail = async (email: JSX.Element, options?: MJMLParsingOptions): Promise<MJMLParseResults> => {
@@ -18,7 +18,7 @@ import {
     MjmlColumn,
     MjmlButton,
     MjmlImage,
-} from "./dist/index.js";
+} from "mjml-solid";
 
 renderSolidEmail(
     <Mjml>

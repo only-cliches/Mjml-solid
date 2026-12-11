@@ -1,10 +1,5 @@
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { defineConfig } from "vitest/config";
 import solid from "@solidjs/vite-plugin";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [solid()],
@@ -13,8 +8,5 @@ export default defineConfig({
     environment: "node",
     globals: true,
     exclude: ["test/types/**"],
-    alias: {
-      "mjml-solid": resolve(__dirname, "dist/index.js"),
-    },
   },
 });

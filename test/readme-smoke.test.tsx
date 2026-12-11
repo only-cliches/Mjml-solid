@@ -16,10 +16,11 @@ import {
   render,
   renderToMjml,
 } from "mjml-solid";
+import type { JSX } from "@solidjs/web";
 
 describe("README examples", () => {
   it("renders the getting started example with the package root exports", async () => {
-    const email = (
+    const email: JSX.Element = (
       <Mjml>
         <MjmlHead>
           <MjmlTitle>Last Minute Offer</MjmlTitle>

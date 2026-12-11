@@ -5,20 +5,6 @@ interface IMjmlConditionalComment {
   comment?: string;
 }
 
-// export class MjmlConditionalComment extends Component<IMjmlConditionalComment> {
-//   render() {
-//     const { children, condition = "if gte mso 9", ...rest } = this.props;
-//     if (children && children.toString().trim().length) {
-//       return (
-//         <MjmlComment {...rest}>
-//           {`[${condition}]>${children}<![endif]`}
-//         </MjmlComment>
-//       );
-//     }
-//     return null;
-//   }
-// }
-
 export function MjmlConditionalComment(
   props: IMjmlConditionalComment
 ): JSX.Element {

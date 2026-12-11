@@ -38,7 +38,7 @@ describe("dist artifacts", () => {
       [
         "--input-type=module",
         "-e",
-        'const { MjmlBody, render } = await import("./dist/index.js"); console.log(typeof MjmlBody, typeof render);',
+        'const { MjmlBody, render } = await import("mjml-solid"); console.log(typeof MjmlBody, typeof render);',
       ],
       { encoding: "utf8" }
     );

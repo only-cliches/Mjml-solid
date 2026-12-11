@@ -28,7 +28,14 @@ jobs:
       - name: Verify tag matches package version
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: node -e 'const version = require("./package.json").version; if (process.env.RELEASE_TAG !== `v${version}`) { console.error(`Expected tag v${version}, got ${process.env.RELEASE_TAG}`); process.exit(1); }'
+        run: |
+          node --input-type=module <<'EOF'
+          import pkg from "./package.json" with { type: "json" };
+          const expected = `v${pkg.version}`;
+          if (process.env.RELEASE_TAG !== expected) {
+            throw new Error(`Expected tag ${expected}, got ${process.env.RELEASE_TAG}`);
+          }
+          EOF
 
       - run: npm install
       - run: npm test

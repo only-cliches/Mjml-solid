@@ -7,28 +7,28 @@ There is an awesome library [mjml](https://mjml.io/) with github repo here [http
 `MJML` is a markup language created by [Mailjet](https://www.mailjet.com/).
 So in order to create emails on the fly we created a library with `Solid` components.
 
-> This library depends on Solid's `renderToStringAsync` method, which is only available in Node.js.
-> It might be possible to run this library in the browser, but it's not supported.
+> This library uses Solid's server renderer and is intended to run in Node.js.
+> Browser use is unsupported. The package is ESM-only. Use `import` or dynamic `import()` to load it in Node.js.
 >
-> Solid 2 and `mjml-solid` require Node.js 22.12 or newer.
+> **`mjml-solid` 2.0+ is compatible with Solid 2** and requires Node.js 22.12 or newer.
 
 Development and test runs require Node.js 22.12 or newer for Vitest 5.
 
-## Migrating from 1.3.x
+## Migrating from 1.4.0
 
-Rendering is now asynchronous. `render(email, options)` returns a `Promise<MJMLParseResults>`, and `renderToMjml(email)` returns a `Promise<string>`. Await either call before using its result:
+Install `solid-js@^2.0.5` and `@solidjs/web@^2.0.5`. Set TypeScript’s `jsxImportSource` to `"@solidjs/web"` and import JSX types from `@solidjs/web`.
+
+Keep awaiting `render()` and `renderToMjml()` as in 1.4.0.
 
 ```tsx
 const { html, errors } = await render(email, options);
 const mjmlSource = await renderToMjml(email);
 ```
 
-The `renderToMjmlAsync` export has been removed; replace it with `renderToMjml`. If you copied this repository's `renderSolidEmail`/`renderSolidEmailAsync` example, keep one async `renderSolidEmail` function and await its result. MJML 5 also ignores `mj-include` by default; see the [include options](#options) below.
-
 ## Getting Started
 
 ```bash
-npm install mjml-solid mjml solid-js
+npm install mjml-solid mjml solid-js @solidjs/web
 ```
 
 1. Wire up your render function
@@ -37,7 +37,7 @@ npm install mjml-solid mjml solid-js
 import mjml2html from "mjml";
 import type { MJMLParseResults, MJMLParsingOptions } from "mjml-core";
 import { renderToMjml } from "mjml-solid";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export const renderSolidEmail = async (email: JSX.Element, options?: MJMLParsingOptions): Promise<MJMLParseResults> => {
     const mjmlSrc = await renderToMjml(email);

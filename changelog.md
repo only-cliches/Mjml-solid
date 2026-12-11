@@ -1,7 +1,21 @@
 # Changelog
 
-This changelog is a best-effort summary built from git history and the current uncommitted working tree.
-Some release commits are sparse, so a few entries are inferred from the commits immediately preceding each release marker.
+
+## 2.0.0 - 2026-12-11
+
+### Breaking changes
+
+- The package now exposes an ESM-only entry point. Replace `require("mjml-solid")` with an ESM import or dynamic `import()`.
+- Raised the minimum Node.js version to 22.12.0.
+- Upgraded to Solid 2. Install both `solid-js@^2.0.5` and `@solidjs/web@^2.0.5` as peer dependencies.
+- Component props now use JSX types from `@solidjs/web`. Update your TypeScript `jsxImportSource` and any `JSX` type imports accordingly.
+
+### Other changes
+
+- Fixed serialization of disabled boolean props, mobile image sizing, and numeric dimensions including zero.
+- Escaped tracking pixel URLs and preserved unknown HTML entities that match inherited object properties.
+- Switched server rendering to `renderToString` from `@solidjs/web`. Both `render()` and `renderToMjml()` still return promises.
+- Replaced `vite-plugin-solid` with `@solidjs/vite-plugin` for builds and tests.
 
 ## 1.4.0 - 2026-10-25
 

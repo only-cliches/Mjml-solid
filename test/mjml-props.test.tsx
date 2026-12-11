@@ -43,6 +43,24 @@ describe("mjml components prop values", () => {
     );
   });
 
+  it("omits disabled keyword attributes and preserves mobile booleans", async () => {
+    const { MjmlSection, MjmlStyle, MjmlImage } = mjmlComponents;
+    expect(await renderToMjml(<MjmlSection fullWidth={false} />)).not.toContain("full-width");
+    expect(await renderToMjml(<MjmlStyle inline={false} />)).not.toContain("inline");
+    for (const value of [true, false]) {
+      expect(await renderToMjml(<MjmlImage fluidOnMobile={value} />)).toContain(
+        `fluid-on-mobile="${value}"`
+      );
+    }
+  });
+
+  it("preserves numeric dimensions and zero padding", async () => {
+    const { MjmlButton, MjmlImage, MjmlSocial } = mjmlComponents;
+    expect(await renderToMjml(<MjmlButton innerPadding={0} />)).toContain('inner-padding="0px"');
+    expect(await renderToMjml(<MjmlImage maxHeight={40} />)).toContain('max-height="40px"');
+    expect(await renderToMjml(<MjmlSocial iconSize={24} />)).toContain('icon-size="24px"');
+  });
+
   it("supports attributes added in MJML 5", async () => {
     expect(
       minifyHTML(await renderToMjml(<mjmlComponents.Mjml dir="rtl" />))
