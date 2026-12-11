@@ -1,5 +1,5 @@
 export {};
-declare module "solid-js" {
+declare module "@solidjs/web" {
   namespace JSX {
     interface IntrinsicElements {
       mjml: any;

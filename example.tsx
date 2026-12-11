@@ -1,7 +1,7 @@
 import mjml2html from "mjml";
 import type { MJMLParseResults, MJMLParsingOptions } from "mjml-core";
 import { renderToMjml } from "./dist/index.js";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export const renderSolidEmail = async (email: JSX.Element, options?: MJMLParsingOptions): Promise<MJMLParseResults> => {
     const mjmlSrc = await renderToMjml(email);

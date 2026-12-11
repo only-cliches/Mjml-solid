@@ -3,7 +3,7 @@
  * Modify `scripts/generate-mjml-react.ts` to make changes to these files
  */
 import type * as CSS from "csstype";
-import { JSX } from "solid-js";
+import { JSX } from "@solidjs/web";
 
 import { convertPropsToMjmlAttributes } from "../utils";
 

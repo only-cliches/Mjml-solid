@@ -54,17 +54,19 @@
     "test-dist": "npm run build && npm run test-dist-skip-build"
   },
   "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.5",
     "@types/node": "^26.6.5",
     "mjml": "^5.4.1",
-    "solid-js": "^1.9.17",
+    "solid-js": "^2.0.5",
+    "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "vite-plugin-solid": "^2.11.14",
-    "vitest": "^5.0.5",
-    "typescript": "^7.0.2"
+    "vitest": "^5.0.5"
   },
   "peerDependencies": {
+    "@solidjs/web": "^2.0.5",
     "mjml": "^5.4.1",
-    "solid-js": "^1.9.17"
+    "solid-js": "^2.0.5"
   },
   "module": "dist/index.js",
   "dependencies": {

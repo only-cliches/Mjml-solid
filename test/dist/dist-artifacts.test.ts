@@ -25,7 +25,7 @@ describe("dist artifacts", () => {
 
     expect(readFileSync(indexDts, "utf8")).toContain('import "./ambient.js";');
     expect(readFileSync(ambientDts, "utf8")).toContain(
-      'declare module "solid-js"'
+      'declare module "@solidjs/web"'
     );
 
     const jsFiles = walk(distRoot).filter((file) => file.endsWith(".js"));

@@ -1,6 +1,6 @@
 import mjml2html from "mjml";
 import type { MJMLParseResults, MJMLParsingOptions } from "mjml-core";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 import { renderToMjml } from "./renderToMjml";
 

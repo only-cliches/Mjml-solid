@@ -52,7 +52,7 @@ describe("README examples", () => {
     const { html } = await render(email, { validationLevel: "soft" });
 
     expect(mjml).toContain("<mjml");
-    expect(mjml).toContain("<mj-title >Last Minute Offer</mj-title>");
+    expect(mjml).toContain("<mj-title>Last Minute Offer</mj-title>");
     expect(html).toContain("<title>Last Minute Offer</title>");
     expect(html).toContain("I like it!");
   });

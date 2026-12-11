@@ -10,7 +10,7 @@ So in order to create emails on the fly we created a library with `Solid` compon
 > This library depends on Solid's `renderToStringAsync` method, which is only available in Node.js.
 > It might be possible to run this library in the browser, but it's not supported.
 >
-> MJML 5 and `mjml-solid` require Node.js 20 or newer.
+> Solid 2 and `mjml-solid` require Node.js 22.12 or newer.
 
 Development and test runs require Node.js 22.12 or newer for Vitest 5.
 
